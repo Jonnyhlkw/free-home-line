@@ -81,6 +81,8 @@
 
 打法因此改成两条腿：**日常腿**走 VPNGate 借道池（钉死一条、真死才切、探活认准 204、失败次数设上限，防假活乱跳）；**账号腿**只护已绑好的存量家宽线，不日常乱用、不删、不换国家重建。两条腿分开，上游再收紧也只是日常变慢，不会把注册线一起带走。
 
+**池子方法全表**（2026-12-30 调研）：思索者 [@404jsh](https://x.com/404jsh) 三块打法（VPNGate 枚举 / ProxyIP 借道池 / Unikraft 部署线）逐块拆解，加上 WARP+ProxyIP、免费代理名单聚合、Anyone、Tor 出口等其他池子，全部过同一把百炼尺子（量/存活/纯净/维护成本）裁决——量大和真家宽是两回事，候选海可以堆、出口质量堆不出来，没有严格优于 VPNGate 借道池的新供给。全文见 [`references/pool-methods.md`](references/pool-methods.md)。
+
 ## 保活：巡逻 + 自愈，不靠人盯
 
 - **出口巡逻**（30 分钟一轮）：每条线双路探测（直连 + Tor 复核），掉线自动重开该国筛选池，重筛绑回后恢复停扫。健康线停扫省资源，死了才动。
@@ -103,6 +105,7 @@
 
 ## 更新记录
 
+- **2026-12-30**：池子方法全表入仓 `references/pool-methods.md`——思索者 @404jsh 三块打法（VPNGate 枚举已并入借道池、ProxyIP 895 活 1 只作候选源头、Unikraft 停在绑手机号未部署）+ WARP+ProxyIP 边界与条款风险 + 免费代理名单聚合/Anyone/Tor 等其他池子，百炼四标准（量/存活/纯净/维护）统一裁决：无严格优于现有借道池的新供给，「多」靠候选累积+同一把四门筛，账号线不从任何池子进货。
 - **2026-12-28（补）**：VPNGate 筛选玩法与脚本 `scripts/vpngate_screen.py` 入仓（拉名单→ip-api 否决→四门定档→隧道验活→借道池巡逻补线）。
 - **2026-12-28**：UR 上游新建常驻 proxy 收进付费门（`proxy_pro_required`，删到 0 个也建不了，存量线护好别删）；志愿者池子全查一遍（VPNGate 顶日常借道、其余各池成色与 verdict 见上表）；日常/账号两条腿分开；探活认准 204 防假活。
 
@@ -136,6 +139,7 @@ relay-entry/                    中转入口 app（Node + ws，VLESS-over-WS）
 references/
   platform-ledger-template.md   平台台账模板（在役/试打/判死）
   acceptance-checklist.md       验收清单
+  pool-methods.md               池子方法全表（量/存活/纯净/维护裁决）
 ```
 
 ## English summary
